@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: ai-knowledge-base-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST}
+      port: ${SPRING_REDIS_PORT}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expires-minutes: ${JWT_EXPIRES_MINUTES:60}
+
+dify:
+  base-url: ${DIFY_BASE_URL}
+  api-key: ${DIFY_API_KEY}
+  chat-app-id-hr: ${DIFY_CHAT_APP_ID_HR}
+  chat-app-id-support: ${DIFY_CHAT_APP_ID_SUPPORT}
+  ticket-workflow-id: ${DIFY_TICKET_WORKFLOW_ID}
+  mock: ${DIFY_MOCK:false}
+
+demo-users:
+  hr:
+    username: ${DEMO_HR_USERNAME}
+    password: ${DEMO_HR_PASSWORD}
+  support:
+    username: ${DEMO_SUPPORT_USERNAME}
+    password: ${DEMO_SUPPORT_PASSWORD}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
